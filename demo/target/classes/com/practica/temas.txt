@@ -1,0 +1,49 @@
+Cuando creamos un metodo debemos declarar el tipo de dato que va a ser, por eso a veces ponemos:
+
+public double calcularSalario() { return salarioBase; }
+public void mostrarInfo() {
+    System.out.println("Empleado: " + nombre);
+    System.out.println("Salario: $" + calcularSalario());
+}
+
+Si vemos uno es double y el otro es void, esto se asigna dependiendo de lo que va a devolver, double, int, String, etc, quiere decir que va a RETORNAR un dato de ese tipo.
+El que tiene void quiere decir que no va a retornar nada, ejecutará las instrucciones que tiene dentro pero no devolvera ningun valor.
+
+Las clases abstractas definen como se van a comportar las clases hijas, yo no puedo instanciar en una clase de tipo abstracto, en sus hijas solo si son normales.
+Funciona igual que las clases normales, la diferencia es eso y que si se quiere hacer un metodo abstracto solo y unicamente se puede hacer en una clase abstracta,
+esa es la razon por la que se dice que lo que hacen estas clases es definir como se van a comportar las otras.
+
+Las interfaces son clases a las cuales se les puede llamar en cualquier parte del codigo, estas interfaces tienen metodos que las clases que las implementen deben sobreescribir,
+es como darle una habilidad que no tenia a una clase que la necesita. Esto se usa sobre todo cuando necesitamos una accion, habilidad, poder, lo que sea en distintas clases que 
+no tienen mucho que ver, ejemplo: "En un juego hay elementos como soldado, muro y vehículo, aunque no comparten un origen común, todos pueden ser golpeados si les asignas la interfaz de Dañable"
+Esto se puede tomar como un contrato donde la clase que implemento la interfaz si o si debe sobreescribir todos los metodos, perooo, si quien lo implementa es una clase abstracta
+esta no está en la obligación de sobreescribirla, quien asume el contrato de esa implementacion es la primera clase normal que hereda a esa abstracta.
+
+
+SOLID
+
+Single Responsability Principle (SRP) --> Principio de Responsabilidad Unica
+    Esto dice que la clase solo debe tener una unica razon para cambiar, o sea, no puede haber una clase "Dios" que sea la que mueva distintas funciones, por ejemplo un reporte y un 
+    empleado, si yo tengo una clase que se llame gestorEmpleado y haga esas dos cosas con sus funciones si yo necesito modificar digamos que el salario del empleado corro con el 
+    riego de dañar al Reporte y viceversa, por eso es mejor hacer una clase empleado y una reporte.
+
+Open/Closed Principle (OCP) --> Principio de Abierto/Cerrado
+    Este nos dice que cuando una clase ya ha termino, ya fue probada y funciona bien no deberia modificarse mas apra añadir logica nueva, ay que si se modifica se puede dañar lo que 
+    ya está bien hecho. La clase debe estar diseñada para agregar nuevas funcionalidades creando clases nuevas que hereden de ella o implementen sus interfaces. Por ejemplo un enchufe
+    de la casa, ahi se puede conectar un ventilador, televisor, nevera. O un procesador de pagos, si mi codigo solo aceptara paypal lo debo modificar si quiero añadir pagos con 
+    tarjeta, en cambio hago una interfaz metodoDePago con un metodo procesar(), asi ProcesadorPagos recibe un pago sin saber de donde y el metodo procesar() de metodoDePago es el
+    que sabe que es, ProcesadorPagos solo sabe que el objeto es de tipo metodoDePago procesar() hace todo.
+
+Liskov Substitution Principle (LSP) --> Principio de Sustitucion de Liskov
+    Este principio dice basicamente que si la clase que hereda a alguien debe ser capaz de hacer TODO lo que la clase padre puede hacer sin romper el programa. Una clase pingüino no
+    puede heredar el metodo volar de una clase Ave, si se hiciera entonces Pingüino tendria que dejar el metodo vacio o lanzar una excepcion. """Si un programador usa tu clase Ave 
+    confiando en que todas vuelan, y de repente el programa explota porque le pasaste un Pingüino, la herencia está mal diseñada."""
+
+Interface Segregation Principle (ISP) --> Principio de Segregación de Interfaces
+    Este nos dice que una clase no debe implementar un metodo si no lo necesita, que es mucho mejor crear varias interfaces a una interfaz grande con muchos metodos que probablemente
+    la clase que la implemente no los va a usar todos. Por ejemplo una interfaz de que se llame muchosProcesos y ahi tenga metodos como imprimir(), escanear() y enviarFax(), una
+    impresora corriente solo usaría imprimir() por lo que los otros 2 metodos quedarian al aire o se deben lanzar errores, esto es malo, por eso es mejor crear una interfaz para cada
+    una. Interfaz de imprimir(), interfaz de escanear() e interfaz de enviarFax().
+
+Dependency Inversion Principle (DIP) --> Principio de Inversion de Dependencias
+    
